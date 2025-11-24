@@ -29,8 +29,8 @@ export default function MessageList({ messages }: MessageListProps) {
           <div
             className={
               msg.role === 'user'
-                ? 'max-w-[80%] rounded-2xl bg-emerald-500 text-zinc-950 px-3 py-2'
-                : 'max-w-[80%] rounded-2xl bg-zinc-900 text-zinc-50 px-3 py-2 border border-zinc-800'
+                ? 'max-w-[80%] rounded-2xl bg-[#303030] text-zinc-50 px-3 py-2  '
+                : 'max-w-[80%] rounded-2xl bg-transparent text-zinc-50 px-3 py-2  '
             }
           >
             <p className="whitespace-pre-wrap">{msg.content}</p>

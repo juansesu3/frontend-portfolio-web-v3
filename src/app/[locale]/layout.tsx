@@ -2,6 +2,7 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import '../../../src/app/globals.css'
+import StoreProvider from '@/store/StoreProvider';
 type Props = {
     children: React.ReactNode;
     params: Promise<{ locale: string }>;
@@ -18,8 +19,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <html lang="en">
             <body>
                 <NextIntlClientProvider locale={locale}>
-                    {children}
-                </NextIntlClientProvider>       
+                    <StoreProvider>{children}</StoreProvider>
+                </NextIntlClientProvider>
             </body>
         </html>
     );

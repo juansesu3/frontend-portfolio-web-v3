@@ -1,23 +1,32 @@
 // src/lib/types.ts
-export type Role = 'user' | 'assistant' | 'system';
 
-export interface ChatMessage {
+export type Role = 'user' | 'assistant' | 'system' | 'tool';
+
+export interface UiChatMessage {
   id: string;
   role: Role;
   content: string;
   createdAt: string;
 }
 
-export interface ChatThread {
+export interface ApiChatMessage {
   id: string;
-  title: string;
-  createdAt: string;
-  messages: ChatMessage[];
+  role: Role;
+  content: string;
+  tool_name?: string | null;
+  metadata?: Record<string, any>;
 }
 
-export type ActivePanel =
-  | 'none'
-  | 'projects'
-  | 'experience'
-  | 'timeline'
-  | 'about';
+export interface ChatRequestDto {
+  session_id?: string | null;
+  agent_id: string;
+  messages: ApiChatMessage[];
+}
+
+export interface ChatResponseDto {
+  session_id: string;
+  agent_id: string;
+  answer: string;
+  messages: ApiChatMessage[];
+  metadata?: Record<string, any>;
+}
